@@ -3,10 +3,10 @@
 *{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#202338;font:15px 'Segoe UI',sans-serif}header,.bar,.flex,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:18px 4%;background:#22263e;color:white}b.logo{font-size:23px;letter-spacing:-1px}em{color:#ffbf56;font-style:normal}button,input,select,textarea{color:inherit;font:inherit;padding:10px 13px;border:1px solid #d6d7df;border-radius:9px;background:white}button{cursor:pointer;font-weight:600;color:#282b40}button:hover{background:#eeeaff}button:disabled{opacity:.45}button.hot{background:#ffbf56;border-color:#ffbf56}button.hot:hover{background:#ffd183}main{max-width:1280px;margin:auto;padding:0 3% 80px}.grow{flex:1}.bar{position:sticky;top:0;background:#f6f5ef;padding:12px 0;z-index:1}#q{min-width:170px}#save{color:#c9d5ff;font-size:13px}progress{accent-color:#30c6aa;width:135px}h2{font-size:21px;margin:18px 0 4px}small,.muted{font-size:13px;color:#62677c}.grid{display:grid;grid-template-columns:42% 1fr;gap:20px}article{margin:9px 0;padding:15px 18px;background:white;border-radius:12px;border:1px solid #e3e3e8;border-left:5px solid #d5d6de}article.done{border-left-color:#23a28a}article.warn{border-left-color:#df7818}article:focus-within{box-shadow:0 0 0 2px #7762cf}textarea{width:100%;min-height:72px;resize:vertical;background:#fafaff;line-height:1.45;outline-color:#7762cf}.en{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;margin:7px 0;line-height:1.45}mark{background:#eeeaff;color:#5030b4;border-radius:4px;font-weight:650}article button{font-size:12px;padding:4px 8px}footer{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;padding:9px 4%}#note{color:#a94f09;font-weight:600}.warn small{color:#aa520c}details{padding:8px 0;line-height:1.6}summary{cursor:pointer}#stats{font-weight:650}.titles{font-weight:700;color:#595f79;padding:5px 18px;font-size:13px;letter-spacing:1px}@media(max-width:760px){.grid{grid-template-columns:1fr;gap:6px}.titles{display:none}.bar{position:static}header{gap:8px}#save{width:100%}footer{font-size:12px}main{padding-bottom:110px}}
 main,footer,header button{display:none}body.in main{display:block}body.in footer{display:flex}body.in header button{display:inline-block}body.in #login{display:none}#login{display:flex;flex-direction:column;gap:10px;max-width:320px;margin:60px auto;padding:0 16px}
 </style>
-<header><b class="logo">PaRappa 2 <em>/ UA</em></b><span id="save" class="grow"></span><button id="restore">Відкрити копію</button><input hidden type=file id="file" accept=".json"><button id="backup">Зберегти копію</button><button class="hot" id="export">Експорт TXT</button></header>
+<header><b class="logo">PaRappa 2 <em>/ UA</em></b><span id="save" class="grow"></span><button class="hot" id="export">Експорт TXT</button></header>
 <form id="login"><input id="email" type="email" placeholder="Email" autocomplete="username" required><input id="pass" type="password" placeholder="Пароль" autocomplete="current-password" required><button class="hot">Увійти</button><span id="err" role="alert"></span></form>
 <main><div class="flex"><h2 class="grow">Переклад гри</h2><span id="stats"></span><progress id="meter"></progress></div>
-<details class="muted"><summary>Як працювати й зберігати переклад</summary>Вибери розділ і впиши український текст. Enter додає перенос рядка, Ctrl + Enter переходить до наступної репліки. Кнопка «Вставити каркас» додає коди кнопок і переноси без англійських слів. Помаранчевий край означає, що послідовність кодів відрізняється.<br>Браузер зберігає чернетку локально для цього файлу. Перед перенесенням або закриттям збережи копію JSON. Відновити її можна кнопкою «Відкрити копію». Експорт TXT зберігає весь вибраний розділ або всі розділи незалежно від пошуку. Порожні репліки залишаються англійською. Ідентифікатори додаються автоматично.</details>
+<details class="muted"><summary>Як працювати й зберігати переклад</summary>Вибери розділ і впиши український текст. Enter додає перенос рядка, Ctrl + Enter переходить до наступної репліки. Кнопка «Вставити каркас» додає коди кнопок і переноси без англійських слів. Помаранчевий край означає, що послідовність кодів відрізняється.<br>Переклад автоматично зберігається в базі. Перед закриттям дочекайся напису «Збережено в базі». Експорт TXT зберігає весь вибраний розділ або всі розділи незалежно від пошуку. Порожні репліки залишаються англійською. Ідентифікатори додаються автоматично.</details>
 <div class="bar"><select id="sec" aria-label="Розділ"></select><input class="grow" id="q" placeholder="Пошук за текстом або ID" aria-label="Пошук"><select id="filter" aria-label="Стан"><option>Усі рядки</option><option>Без перекладу</option><option>Перекладені</option><option>Перевірити коди</option></select></div>
 <div id="note" role="status"></div><div class="grid titles"><span>EN · ОРИГІНАЛ</span><span>UA · ПЕРЕКЛАД</span></div><section id="list"></section></main>
 <footer><span class="grow" id="count"></span><button id="prev">← Назад</button><span id="page"></span><button id="next">Далі →</button></footer>
@@ -17,9 +17,8 @@ const $=x=>document.getElementById(x),all=sections.flatMap(s=>s.rows),key='ptr2-
 let draft={},page=0,visible=[],timer;
 function valid(d){return d&&typeof d==='object'&&!Array.isArray(d)&&Object.keys(d).every(k=>ids.has(k)&&typeof d[k]==='string'&&!/[\r\n]/.test(d[k]))}
 const ids=new Set(all.map(r=>r.id))
-try{let old=JSON.parse(localStorage.getItem(key)||'{}');if(!valid(old))throw Error();draft=old;$('save').textContent='Автозбереження на цьому пристрої'}catch{$('save').textContent='Зберігай копію JSON вручну'}
-function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{$('save').textContent='Браузер не зберігає копію. Збережи JSON'}}
-function save(){store(key,draft);$('save').textContent='Зберігаю…';clearTimeout(timer);timer=setTimeout(flush,600)}
+$('save').textContent='Збереження в базу'
+function save(){$('save').textContent='Зберігаю…';clearTimeout(timer);timer=setTimeout(flush,600)}
 const codes=s=>s.match(/#.|@/g)||[],done=r=>!!draft[r.id]?.trim(),bad=r=>done(r)&&codes(r.en).join(' ')!==codes(draft[r.id]).join(' ')
 function scope(){return +$('sec').value<0?all:sections[+$('sec').value].rows}
 function stats(){let n=all.filter(done).length;$('stats').textContent=n+' / '+all.length+' перекладено';$('meter').max=all.length;$('meter').value=n;sections.forEach((s,i)=>{$('sec').options[i+1].textContent=s.name+'  ·  '+s.rows.filter(done).length+'/'+s.rows.length})}
@@ -39,16 +38,12 @@ function refresh(){let q=$('q').value.toLowerCase().trim(),f=$('filter').selecte
 $('sec').add(new Option('Уся гра',-1));sections.forEach((s,i)=>$('sec').add(new Option(s.name,i)));$('sec').value='-1';$('sec').onchange=$('filter').onchange=refresh;$('q').oninput=refresh
 $('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()}
 function download(name,s){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
-$('backup').onclick=()=>download('PaRappa2-UA.json',JSON.stringify({game:'SCES-50408',draft},null,2))
-$('restore').onclick=()=>$('file').click()
-$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let o=JSON.parse(await f.text());if(o.game!=='SCES-50408'||!valid(o.draft))throw Error();if(confirm('Замінити поточну чернетку копією? У файлі '+Object.keys(o.draft).length+' записів.')){draft=o.draft;save();stats();refresh()}}catch{$('note').textContent='Не вдалося прочитати копію. Вибери JSON із цього редактора.'}e.target.value=''}
 function output(ss){return ss.map(s=>s.title+'\r\n'+s.rows.map(r=>'['+r.id+'] '+(done(r)?draft[r.id]:r.en)).join('\r\n')).join('\r\n\r\n')+'\r\n'}
 $('export').onclick=()=>{let i=+$('sec').value,rows=scope(),n=rows.filter(bad).length;if(n){$('q').value='';$('filter').selectedIndex=3;refresh();$('note').textContent='Перед експортом перевір коди й переноси. Рядків із розбіжностями — '+n;return}let left=rows.filter(r=>!done(r)).length;if(left&&!confirm('Залишити англійською неперекладені рядки ('+left+')?'))return;download('PaRappa2-UA'+(i<0?'':'-'+(i+1))+'.txt',output(i<0?sections:[sections[i]]))}
 // === СПІЛЬНА РОБОТА (Supabase) ===
 const SUPABASE_URL='https://mlvnmccocppxmuylimtd.supabase.co', SUPABASE_KEY='sb_publishable_rAMn7YDjNcq5g1FcYqaT1w_OtNhrhZS'
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY),me=Math.random().toString(36).slice(2)
 let base={},ready=false,busy=false,channel
-try{base=JSON.parse(localStorage.getItem(key+'-base')||'{}')}catch{}
 const val=(o,id)=>o[id]||'',unsent=id=>val(draft,id)!==val(base,id)
 function apply(id,v){
   if(v)draft[id]=base[id]=v;else{delete draft[id];delete base[id]}
@@ -58,13 +53,13 @@ function apply(id,v){
 async function flush(){
   if(!ready||busy)return
   let rows=[...ids].filter(unsent).map(id=>({id,value:val(draft,id),client:me}))
-  if(!rows.length){$('save').textContent='Синхронізовано';return}
+  if(!rows.length){$('save').textContent='Збережено в базі';return}
   busy=true
   const {error}=await db.from('translations').upsert(rows)
   busy=false
   if(error){$('save').textContent='Не надіслано, повторю за 5 с';clearTimeout(timer);timer=setTimeout(flush,5000);return}
   rows.forEach(r=>{if(r.value)base[r.id]=r.value;else delete base[r.id]})
-  store(key+'-base',base);flush()
+  flush()
 }
 async function load(){
   let server={}
@@ -74,24 +69,25 @@ async function load(){
     data.forEach(r=>server[r.id]=r.value)
     if(data.length<1000)break
   }
-  store(key+'-backup',draft)
+  
   for(const id of ids){
     if(unsent(id)&&!(base[id]===undefined&&server[id]))continue
     apply(id,server[id]||'')
   }
-  ready=true;store(key,draft);store(key+'-base',base);stats();flush()
+  ready=true;stats();flush()
 }
 function start(){
   document.body.classList.add('in')
   if(channel)return
   channel=db.channel('tr').on('postgres_changes',{event:'*',schema:'public',table:'translations'},({new:r})=>{
     if(!r.id||!ids.has(r.id)||r.client===me||unsent(r.id))return
-    apply(r.id,r.value);store(key,draft);store(key+'-base',base);stats()
+    apply(r.id,r.value);stats()
   }).subscribe(status=>{if(status==='SUBSCRIBED')load()})
 }
 $('login').onsubmit=async e=>{e.preventDefault()
   const {error}=await db.auth.signInWithPassword({email:$('email').value,password:$('pass').value})
   if(error)$('err').textContent='Не вдалося увійти: '+error.message;else start()}
 stats();refresh()
+window.onbeforeunload=e=>{if([...ids].some(unsent))e.preventDefault()}
 db.auth.getSession().then(({data})=>{if(data.session)start()})
 </script></html>
