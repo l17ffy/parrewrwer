@@ -3,10 +3,10 @@
 *{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#202338;font:15px 'Segoe UI',sans-serif}header,.bar,.flex,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:18px 4%;background:#22263e;color:white}b.logo{font-size:23px;letter-spacing:-1px}em{color:#ffbf56;font-style:normal}button,input,select,textarea{color:inherit;font:inherit;padding:10px 13px;border:1px solid #d6d7df;border-radius:9px;background:white}button{cursor:pointer;font-weight:600;color:#282b40}button:hover{background:#eeeaff}button:disabled{opacity:.45}button.hot{background:#ffbf56;border-color:#ffbf56}button.hot:hover{background:#ffd183}main{max-width:1280px;margin:auto;padding:0 3% 80px}.grow{flex:1}.bar{position:sticky;top:0;background:#f6f5ef;padding:12px 0;z-index:1}#q{min-width:170px}#save{color:#c9d5ff;font-size:13px}progress{accent-color:#30c6aa;width:135px}h2{font-size:21px;margin:18px 0 4px}small,.muted{font-size:13px;color:#62677c}.grid{display:grid;grid-template-columns:42% 1fr;gap:20px}article{margin:9px 0;padding:15px 18px;background:white;border-radius:12px;border:1px solid #e3e3e8;border-left:5px solid #d5d6de}article.done{border-left-color:#23a28a}article.warn{border-left-color:#df7818}article:focus-within{box-shadow:0 0 0 2px #7762cf}textarea{width:100%;min-height:72px;resize:vertical;background:#fafaff;line-height:1.45;outline-color:#7762cf}.en{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;margin:7px 0;line-height:1.45}mark{background:#eeeaff;color:#5030b4;border-radius:4px;font-weight:650}article button{font-size:12px;padding:4px 8px}footer{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;padding:9px 4%}#note{color:#a94f09;font-weight:600}.warn small{color:#aa520c}details{padding:8px 0;line-height:1.6}summary{cursor:pointer}#stats{font-weight:650}.titles{font-weight:700;color:#595f79;padding:5px 18px;font-size:13px;letter-spacing:1px}@media(max-width:760px){.grid{grid-template-columns:1fr;gap:6px}.titles{display:none}.bar{position:static}header{gap:8px}#save{width:100%}footer{font-size:12px}main{padding-bottom:110px}}
 main,footer,header button{display:none}body.in main{display:block}body.in footer{display:flex}body.in header button{display:inline-block}body.in #login{display:none}#login{display:flex;flex-direction:column;gap:10px;max-width:320px;margin:60px auto;padding:0 16px}
 article small{font-weight:600;color:#5744a2}textarea{scroll-margin-top:105px;scroll-margin-bottom:90px}#sec{min-width:215px}#sec{max-width:100%}</style>
-<header><b class="logo">PaRappa 2 <em>/ UA</em></b><span id="save" class="grow"></span><button id="sectionExport" disabled>TXT розділу</button><button class="hot" id="export" disabled>Весь TXT · 4 068</button></header>
+<header><b class="logo">PaRappa 2 <em>/ UA</em></b><span id="save" class="grow"></span><button id="importTxt" disabled>Відновити з TXT</button><input id="txtFile" type="file" accept=".txt,text/plain" hidden><button id="sectionExport"  disabled>TXT розділу</button><button class="hot" id="export" disabled>Весь TXT · 4 068</button></header>
 <form id="login"><input id="email" type="email" placeholder="Email" autocomplete="username" required><input id="pass" type="password" placeholder="Пароль" autocomplete="current-password" required><button class="hot">Увійти</button><span id="err" role="alert"></span></form>
 <main><div class="flex"><h2 class="grow">Переклад гри</h2><span id="stats"></span><progress id="meter"></progress></div>
-<details class="muted"><summary>Як працювати й зберігати переклад</summary>У списку перед кожним стейджем є його катсцена. Далі розміщені додаткові репліки, меню й повний каталог. Рядки з однаковим ID мають спільний переклад. Впиши український текст. Enter додає перенос рядка, Ctrl + Enter переходить до наступної репліки. Кнопка «Вставити каркас» додає коди кнопок і переноси без англійських слів. Помаранчевий край означає, що послідовність кодів відрізняється.<br>Переклад автоматично зберігається в базі. Перед закриттям дочекайся напису «Збережено в базі». Кнопка «Весь TXT» зберігає 4 068 унікальних рядків гри незалежно від пошуку, сторінки й розділу. «TXT розділу» зберігає вибраний розділ із повторами. Порожні репліки залишаються англійською. Незбережені правки тимчасово залишаються в цьому браузері. Ідентифікатори додаються автоматично.</details>
+<details class="muted"><summary>Як працювати й зберігати переклад</summary>Спочатку відкривається катсцена разом із першою піснею. Кожну частину можна відкрити й окремо. «Відновити з TXT» підставляє переклад за ID лише в порожні поля. Збережені рядки мають пріоритет. Далі розміщені додаткові репліки, меню й повний каталог. Рядки з однаковим ID мають спільний переклад. Впиши український текст. Enter додає перенос рядка, Ctrl + Enter переходить до наступної репліки. Кнопка «Вставити каркас» додає коди кнопок і переноси без англійських слів. Помаранчевий край означає, що послідовність кодів відрізняється.<br>Переклад автоматично зберігається в базі. Перед закриттям дочекайся напису «Збережено в базі». Кнопка «Весь TXT» зберігає 4 068 унікальних рядків гри незалежно від пошуку, сторінки й розділу. «TXT розділу» зберігає вибраний розділ із повторами. У повному TXT за катсценою йде пісня. Повторні ID зберігаються один раз, додаткові варіанти розташовані наприкінці. Порожні репліки залишаються англійською. Незбережені правки тимчасово залишаються в цьому браузері. Ідентифікатори додаються автоматично.</details>
 <div class="bar"><select autocomplete="off" id="sec"  aria-label="Розділ"></select><input class="grow" id="q" placeholder="Пошук за текстом або ID" aria-label="Пошук"><select id="filter" aria-label="Стан"><option>Усі рядки</option><option>Без перекладу</option><option>Перекладені</option><option>Перевірити коди</option></select></div>
 <div id="note"  role="status"></div><div class="grid titles"><span>EN · ОРИГІНАЛ</span><span>UA · ПЕРЕКЛАД</span></div><section id="list"></section></main>
 <footer><span class="grow" id="count"></span><button id="prev">← Назад</button><span id="page"></span><button id="next">Далі →</button></footer>
@@ -35,6 +35,12 @@ const catalog=sections.map((g,i)=>{
  const rows=[...g.rows].sort((a,b)=>(rank.get(a.id)??9999)-(rank.get(b.id)??9999))
  return {...g,name:'Каталог '+(i+1),rows:rows.map((r,j)=>({...r,pos:'Каталог '+(i+1)+' · '+(rank.has(r.id)?'Пісня':'Інші репліки')+' · '+(j+1)}))}
 })
+const exportedIDs=new Set()
+const inOrder=[catalog[8],...songs.flatMap((g,i)=>[cuts[i],g]),catalog[9],catalog[10],...catalog.slice(11),...extras.map((g,i)=>({...g,title:'[Variants 0'+(i+1)+']'}))]
+const fullOrder=inOrder.map(g=>({...g,rows:g.rows.filter(r=>{
+ if(exportedIDs.has(r.id))return false
+ exportedIDs.add(r.id);return true
+})})).filter(g=>g.rows.length)
 const playlist=songs.flatMap(g=>g.rows)
 const songScope=i=>i===-3?songs:[songs[-4-i]]
 function syncCards(id){
@@ -63,10 +69,11 @@ function setup(){
  }
  const single=(g,suffix)=>({...g,parts:[g],suffix})
  const bundle=(name,parts,suffix)=>({name,parts,suffix,rows:parts.flatMap(g=>g.rows)})
+ add('Катсцена та пісня разом',songs.map((g,i)=>bundle('Катсцена + стейдж '+(i+1),[cuts[i],g],'Scene-Stage-'+(i+1))))
  add('Катсцени й пісні',storyParts.map((g,i)=>single(g,(i%2?'Stage-':'Cutscene-')+(1+Math.floor(i/2)))))
  add('Сюжет і меню',catalog.slice(8).map((g,i)=>single(g,'Section-'+(i+9))))
  add('Додаткові репліки',extras.map((g,i)=>single(g,'Extra-'+(i+1))))
- add('Збірки',[bundle('Катсцени й стейджі 1–8',storyParts,'Story'),bundle('Усі 8 пісень',songs,'Songs'),bundle('Уся гра',catalog,'All')])
+ add('Збірки',[bundle('Катсцени й стейджі 1–8',storyParts,'Story'),bundle('Усі 8 пісень',songs,'Songs'),bundle('Уся гра',fullOrder,'All')])
  $('sec').value='0'
 }
 function stats(){
@@ -75,28 +82,36 @@ function stats(){
  $('meter').max=current.length;$('meter').value=n
  choices.forEach((g,i)=>$('sec').options[i].textContent=g.name+' · '+g.rows.filter(done).length+'/'+g.rows.length)
 }
-function decorate(a,r){a.className=bad(r)?'warn':done(r)?'done':'';a.querySelector('small').textContent=(r.pos||positions.get(r.id))+' · '+r.id+(bad(r)?' · Звір коди й переноси':done(r)?' · Готово':'')}
+function decorate(a,r){a.className=bad(r)?'warn':done(r)?'done':'';a.querySelector('small').textContent=(r.pos||positions.get(r.id))+' · '+r.id+(restored.has(r.id)?' · з TXT':'')+(bad(r)?' · Звір коди й переноси':done(r)?' · Готово':'')}
 function card(r){
  let a=document.createElement('article');a.row=r;a.dataset.id=r.id;a.innerHTML='<div class="grid"><div><small></small><div class="en"></div><button>Вставити каркас</button></div><textarea lang="uk" placeholder="Український переклад…"></textarea></div>'
  let en=a.querySelector('.en'),ta=a.querySelector('textarea'),btn=a.querySelector('button')
  for(let t of r.en.split(/(#.|@)/g)){let node=document.createElement(/^(#.|@)$/.test(t)?'mark':'span');node.textContent=t==='@'?'↵\n':t;en.append(node)}
  ta.disabled=!ready;ta.value=(draft[r.id]||'').replaceAll('@','\n');ta.rows=Math.max(2,ta.value.split('\n').length,r.en.split('@').length);ta.setAttribute('aria-label','Переклад '+r.id)
- ta.oninput=()=>{if(ta.value.trim())draft[r.id]=ta.value.replaceAll('\n','@');else delete draft[r.id];syncCards(r.id);save(r.id);stats();$('note').textContent=''}
- ta.onkeydown=e=>{if(e.ctrlKey&&e.key==='Enter'){e.preventDefault();let next=a.nextElementSibling;if(next)next.querySelector('textarea').focus();else if((page+1)*N<visible.length){page++;render();$('list').querySelector('textarea')?.focus()}}}
+ ta.oninput=()=>{restored.delete(r.id);if(ta.value.trim())draft[r.id]=ta.value.replaceAll('\n','@');else delete draft[r.id];syncCards(r.id);save(r.id);stats();$('note').textContent=''}
+ ta.onkeydown=e=>{if(e.ctrlKey&&e.key==='Enter'){e.preventDefault();let next=a.nextElementSibling;if(next)next.querySelector('textarea').focus();else if((page+1)*N<visible.length||nextSection()){advance();$('list').querySelector('textarea')?.focus()}}}
  btn.disabled=!ready;btn.hidden=!codes(r.en).length;btn.onclick=()=>{if(ta.value&&!confirm('Замінити текст у цьому полі каркасом?'))return;ta.value=codes(r.en).map(t=>t==='@'?'\n':t+' ').join('');ta.oninput();ta.focus();ta.setSelectionRange(0,0)}
  decorate(a,r);return a
 }
-function render(){let total=Math.max(1,Math.ceil(visible.length/N));page=Math.min(page,total-1);$('list').replaceChildren(...visible.slice(page*N,page*N+N).map(card));if(!visible.length)$('list').textContent='За цим запитом рядків немає.';$('page').textContent=(page+1)+' / '+total;$('count').textContent=visible.length+' рядків · Ctrl + Enter для переходу';$('prev').disabled=!page;$('next').disabled=page+1>=total;window.scrollTo(0,0)}
+function render(){let total=Math.max(1,Math.ceil(visible.length/N));page=Math.min(page,total-1);$('list').replaceChildren(...visible.slice(page*N,page*N+N).map(card));if(!visible.length)$('list').textContent='За цим запитом рядків немає.';$('page').textContent=(page+1)+' / '+total;$('count').textContent=visible.length+' рядків · Ctrl + Enter для переходу';$('prev').disabled=!page;$('next').disabled=page+1>=total&&!nextSection();$('next').textContent=page+1>=total&&nextSection()?'Наступний розділ →':'Далі →';window.scrollTo(0,0)}
 function refresh(){stats();let q=$('q').value.toLowerCase().trim(),f=$('filter').selectedIndex;visible=scope().filter(r=>(!f||(f===1?!done(r):f===2?done(r):bad(r)))&&[r.id,r.en,draft[r.id]||''].some(s=>s.toLowerCase().includes(q)));page=0;render()}
 setup()
+function nextSection(){
+ const i=+$('sec').value
+ return i<7||i>=8&&i<23
+}
+function advance(){
+ if((page+1)*N<visible.length){page++;render()}
+ else if(nextSection()){$('sec').value=String(+$('sec').value+1);resetView()}
+}
 function resetView(){$('q').value='';$('filter').selectedIndex=0;$('note').textContent='';refresh()}
 $('sec').onchange=resetView;$('filter').onchange=refresh;$('q').oninput=refresh
-$('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()}
+$('prev').onclick=()=>{page--;render()};$('next').onclick=advance
 function download(name,s){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 function output(ss){return ss.map(s=>s.title+'\r\n'+s.rows.map(r=>'['+r.id+'] '+(done(r)?draft[r.id]:r.en)).join('\r\n')).join('\r\n\r\n')+'\r\n'}
 function exportText(full){
  if(!ready)return
- const groups=full?catalog:selection().parts,rows=groups.flatMap(g=>g.rows)
+ const groups=full?fullOrder:selection().parts,rows=groups.flatMap(g=>g.rows)
  const errors=rows.filter(bad).length,left=rows.filter(r=>!done(r)).length
  const summary=(full?'Уся гра':selection().name)+' · '+rows.length+' рядків · '+(rows.length-left)+' перекладено · '+left+' англійською'
  if(errors&&!confirm(summary+'\nУ '+errors+' рядках відрізняються коди або переноси. Зберегти TXT для перевірки?'))return
@@ -115,7 +130,40 @@ const SUPABASE_URL='https://mlvnmccocppxmuylimtd.supabase.co', SUPABASE_KEY='sb_
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY),me=Math.random().toString(36).slice(2)
 let base={},ready=false,busy=false,channel
 const val=(o,id)=>o[id]||'',unsent=id=>val(draft,id)!==val(base,id)
+const personalBackup={}
+let restored=new Set()
+function importRows(text){
+ const pairs=new Map()
+ for(const line of text.replace(/^\uFEFF/,'').split(/\r?\n/)){
+  if(!line.trim()||/^\[[^\]]+\]$/.test(line))continue
+  const m=line.match(/^\[([^\]]+)\] (.*)$/)
+  if(!m||!ids.has(m[1]))throw Error('Невідомий рядок або ID')
+  const [,id,value]=m
+  if(!value.trim()||value===lookup.get(id).en)continue
+  if(pairs.has(id)&&pairs.get(id)!==value)throw Error('Різні переклади для '+id)
+  pairs.set(id,value)
+ }
+ return pairs
+}
+$('importTxt').onclick=()=>$('txtFile').click()
+$('txtFile').onchange=async e=>{
+ const f=e.target.files[0];if(!f||!ready)return
+ try{
+  const pairs=importRows(await f.text())
+  const missing=[...pairs].filter(([id])=>!val(draft,id).trim()||restored.has(id))
+  if(!missing.length){$('note').textContent='Усі переклади з TXT уже мають заповнені поля.';return}
+  if(!confirm('Додати '+missing.length+' перекладів із TXT у порожні поля спільної бази? Заповнені поля залишаться без змін.'))return
+  for(const [id,v] of missing){
+   if(val(draft,id).trim()&&!restored.has(id))continue
+   if(restored.delete(id))delete base[id]
+   draft[id]=v;syncCards(id)
+  }
+  resetView();save();$('note').textContent='Додано переклади з TXT. Дочекайся збереження в базі.'
+ }catch(err){$('note').textContent='Помилка TXT. '+err.message}
+ finally{e.target.value=''}
+}
 function apply(id,v){
+  if(!v&&personalBackup[id]&&v===undefined){restored.add(id);v=personalBackup[id]}else restored.delete(id)
   if(v)draft[id]=base[id]=v;else{delete draft[id];delete base[id]}
   syncCards(id)
 }
@@ -151,7 +199,7 @@ function restorePending(){
 async function flush(){
  if(!ready||busy||loading)return
  const rows=pending().slice(0,100).map(id=>({id,value:val(draft,id),client:me}))
- if(!rows.length){$('save').textContent='Збережено в базі';return}
+ if(!rows.length){$('save').textContent=restored.size?'Із резервної копії TXT · '+restored.size+' рядків':'Збережено в базі';return}
  busy=true
  try{
   const {error}=await db.from('translations').upsert(rows)
@@ -185,10 +233,10 @@ async function load(){
   }
   for(const r of events)server[r.id]=r.value||''
   events=[]
-  for(const id of ids)if(!unsent(id))apply(id,server[id]||'')
+  for(const id of ids)if(!unsent(id))apply(id,server[id])
   if(!ready){
     restorePending();ready=true
-    $('export').disabled=$('sectionExport').disabled=false
+    $('importTxt').disabled=$('export').disabled=$('sectionExport').disabled=false
     refresh()
   }
   stats();remember()
